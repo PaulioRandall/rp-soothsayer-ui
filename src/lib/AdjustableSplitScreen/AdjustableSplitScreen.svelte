@@ -1,34 +1,31 @@
 <script>
-	import AdjustableLayoutDivider from './AdjustableLayoutDivider.svelte'
-
-	const hitboxWidth = '10px'
+	import AdjustableSplitScreenDivider from './AdjustableSplitScreenDivider.svelte'
 
 	let { left, right } = $props()
 
 	let clientWidth = $state()
-	let px = $state()
 	let percent = $state()
 </script>
 
-<div class="adjustable-layout" bind:clientWidth>
+<div class="adjustable-split-screen" bind:clientWidth>
 	<div class="left-side" style:flex-basis="{percent}%">
 		{@render left?.()}
 	</div>
-	<div class="divider" style:width={hitboxWidth} />
+	<div class="divider" />
 	<div class="right-side">
 		{@render right?.()}
 	</div>
 	{#if clientWidth}
-		<AdjustableLayoutDivider
-			parentWidth={clientWidth}
-			{hitboxWidth}
-			bind:px
+		<AdjustableSplitScreenDivider
+			{clientWidth}
+			min={400}
+			max={-200}
 			bind:percent />
 	{/if}
 </div>
 
 <style>
-	.adjustable-layout {
+	.adjustable-split-screen {
 		position: relative;
 		display: flex;
 		height: 100%;
@@ -47,6 +44,7 @@
 
 	.divider {
 		height: 100%;
+		width: 12px;
 
 		background: dimgrey;
 		cursor: col-resize;

@@ -1,12 +1,12 @@
 <script>
 	import { Video } from './video'
 	import { Notes } from './notes'
-	import AdjustableLayout from './AdjustableLayout.svelte'
+	import AdjustableSplitScreen from './AdjustableSplitScreen'
 </script>
 
 <main>
 	<div class="main-layout">
-		<AdjustableLayout left={Video} right={Notes} />
+		<AdjustableSplitScreen left={Video} right={Notes} />
 	</div>
 </main>
 
