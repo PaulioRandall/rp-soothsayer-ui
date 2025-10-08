@@ -1,14 +1,14 @@
 <script>
 	import AdjustableSplitScreenDivider from './AdjustableSplitScreenDivider.svelte'
 
-	let { left, right } = $props()
+	let { left, right, min = 200, max = -200 } = $props()
 
 	let clientWidth = $state()
 	let percent = $state()
 </script>
 
 <div class="adjustable-split-screen" bind:clientWidth>
-	<div class="left-side" style:flex-basis="{percent}%">
+	<div class="left-side" style:width="{percent}%">
 		{@render left?.()}
 	</div>
 	<div class="divider" />
@@ -16,11 +16,7 @@
 		{@render right?.()}
 	</div>
 	{#if clientWidth}
-		<AdjustableSplitScreenDivider
-			{clientWidth}
-			min={400}
-			max={-200}
-			bind:percent />
+		<AdjustableSplitScreenDivider {clientWidth} {min} {max} bind:percent />
 	{/if}
 </div>
 

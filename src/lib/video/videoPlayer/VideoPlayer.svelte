@@ -1,8 +1,24 @@
 <script>
+	import VideoPlayer from './VideoPlayer.js'
+	import VideoElement from './VideoElement.svelte'
+
 	// TODO: Refactor to use svelte reactivity + styling
 	// THEN: Design project folder structure inside ./testdata
 	// THEN: Allow project folder to be selected rather than using testdata
 	// THEN: Store last project folder in local storage? (is it possible?)
+
+	let { videoPlayer = $bindable() } = $props()
+
+	let src = $state()
+	let videoElement = $state(null)
+
+	$effect(() => {
+		if (videoElement) {
+			videoPlayer = new VideoPlayer(videoElement)
+		} else {
+			videoPlayer = null
+		}
+	})
 
 	function updateVideoSelection() {
 		fetch('http://localhost:3333/list')
@@ -35,12 +51,11 @@
 
 	function fetchVideo() {
 		const videoSelect = document.getElementById('video-select')
-		const videoElement = document.getElementById('video')
 
 		const filename = videoSelect.value
 		const url = `http://localhost:3333/files/${filename}`
 
-		videoElement.src = url
+		src = url
 	}
 </script>
 
@@ -52,36 +67,31 @@
 			>Load</button>
 	</div>
 
-	<div class="media-container">
-		<video id="video" class="media" controls />
-	</div>
+	{#if src}
+		<VideoElement {src} bind:element={videoElement} />
+	{/if}
 </div>
 
 <style>
 	.video-player {
+		position: relative;
+
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+
+		background: #111;
 	}
 
 	.input-container {
-		height: 2rem;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
 
-		&input {
-			width: 600px;
-			max-width: 100vw;
-		}
-	}
+		padding: 4px;
 
-	.media-container {
-		height: calc(100vh - 2rem);
-	}
-
-	.media {
-		display: block;
-		max-height: 100%;
-		max-width: 100%;
-		object-fit: contain;
+		background: rgba(100, 100, 100, 0.5);
 	}
 </style>
