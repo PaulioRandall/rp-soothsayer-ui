@@ -105,6 +105,7 @@
 	class="adjustable-split-screen-divider-bg"
 	onmousemove={mousemove}
 	onmouseup={mouseup}
+	style:pointer-events={active ? 'auto' : 'none'}
 	style:cursor={active ? 'col-resize' : 'auto'}>
 	<div
 		class="adjustable-split-screen-divider"
@@ -133,5 +134,6 @@
 
 		background: transparent;
 		cursor: col-resize;
+		pointer-events: auto;
 	}
 </style>
