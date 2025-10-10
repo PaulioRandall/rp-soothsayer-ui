@@ -7,7 +7,6 @@
 		if (!data.timeStamp) data.timeStamp = ''
 		if (!data.quote) data.quote = ''
 		if (!data.description) data.description = ''
-		if (!data.meaning) data.meaning = ''
 	}
 </script>
 
@@ -25,7 +24,6 @@
 	let isOpen = $derived($openedNoteStore?.id === data.id)
 	let quote = $state(data.quote)
 	let description = $state(data.description)
-	let meaning = $state(data.meaning)
 
 	function openClose() {
 		if ($openedNoteStore?.id === data.id) {
@@ -59,7 +57,6 @@
 
 	$effect(() => (data.quote = quote))
 	$effect(() => (data.description = description))
-	$effect(() => (data.meaning = meaning))
 </script>
 
 <div class="note">
@@ -84,15 +81,13 @@
 				outputClasses="note-quote" />
 
 			<EditableText bind:text={description} placeholder="Add description..." />
-
-			<EditableText bind:text={meaning} placeholder="Add meaning..." />
 		</div>
 	{/if}
 </div>
 
 <style>
 	.note {
-		width: 100%;
+		overflow: hidden;
 	}
 
 	.note-header {
