@@ -1,14 +1,22 @@
+<script>
+	import { getContext } from 'svelte'
+	import Note from './Note.svelte'
+
+	const notesStore = getContext('notes-store')
+</script>
+
 <div class="notes">
-	<b>Notes</b>
+	{#each $notesStore as data (data.id)}
+		<Note {data} />
+	{/each}
 </div>
 
 <style>
 	.notes {
 		flex: 0 0 400px;
-		height: 100%;
+		min-height: 100%;
 
-		display: flex;
-		justify-content: center;
-		align-items: center;
+		overflow-x: hidden;
+		overflow-y: scroll;
 	}
 </style>

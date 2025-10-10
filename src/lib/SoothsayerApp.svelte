@@ -7,6 +7,8 @@
 	import AdjustableSplitScreen from './AdjustableSplitScreen'
 
 	setContext('html-video-store', writable())
+	setContext('notes-store', writable([]))
+	setContext('opened-note-store', writable(null))
 </script>
 
 <main>

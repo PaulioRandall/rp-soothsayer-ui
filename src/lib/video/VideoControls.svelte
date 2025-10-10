@@ -2,6 +2,8 @@
 	import { getContext, tick } from 'svelte'
 
 	const htmlVideoStore = getContext('html-video-store')
+	const notesStore = getContext('notes-store')
+	const openedNoteStore = getContext('opened-note-store')
 
 	let vid = $state(null)
 	let isPlaying = $state(false)
@@ -26,6 +28,29 @@
 	const speedUp = () => vid.incPlaybackRate(0.2)
 	const slowDown = () => vid.incPlaybackRate(-0.2)
 
+	async function addNote() {
+		const ISO_DATETIME_TIME_START_INDEX = 11
+		const ISO_DATETIME_TIME_END_INDEX = 19
+
+		const time = new Date(0)
+		time.setSeconds(vid.element.currentTime)
+
+		const newNote = {
+			id: crypto.randomUUID(),
+			timeStamp: time
+				.toISOString()
+				.substring(ISO_DATETIME_TIME_START_INDEX, ISO_DATETIME_TIME_END_INDEX),
+		}
+
+		notesStore.update((notes) => {
+			notes.push(newNote)
+			return notes
+		})
+
+		await tick()
+		openedNoteStore.set(newNote)
+	}
+
 	$effect(() => {
 		noVideo()
 		if ($htmlVideoStore) {
@@ -43,6 +68,7 @@
 			<button class="play-pause-button" onclick={playVid}>▶</button>
 		{/if}
 		<button class="speed-button" onclick={speedUp}>⏩</button>
+		<button class="add-note-button" onclick={addNote}> New Note ⮞ </button>
 	{/if}
 </div>
 
@@ -58,11 +84,13 @@
 
 	.play-pause-button {
 		font-size: 5rem;
-		user-select: auto;
 	}
 
 	.speed-button {
 		font-size: 2.5rem;
-		user-select: auto;
+	}
+
+	.add-note-button {
+		font-size: 2rem;
 	}
 </style>
