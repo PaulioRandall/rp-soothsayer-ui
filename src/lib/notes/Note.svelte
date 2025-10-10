@@ -3,6 +3,7 @@
 
 	function autoPopulate(data) {
 		if (!data.id) data.id = crypto.randomUUID()
+		if (!data.timeSeconds) data.timeSeconds = 0
 		if (!data.timeStamp) data.timeStamp = ''
 		if (!data.quote) data.quote = ''
 		if (!data.description) data.description = ''
@@ -15,6 +16,7 @@
 	import { getContext } from 'svelte'
 	import EditableText from './EditableText.svelte'
 
+	const htmlVideoStore = getContext('html-video-store')
 	const openedNoteStore = getContext('opened-note-store')
 
 	let { data = $bindable() } = $props()
@@ -37,6 +39,20 @@
 		data = data
 	}
 
+	function gotoTimeStamp(event) {
+		event.stopPropagation()
+		$htmlVideoStore.element.currentTime = data.timeSeconds
+		$htmlVideoStore.element.pause()
+		$openedNoteStore = data
+	}
+
+	function playFromTimeStamp(event) {
+		event.stopPropagation()
+		$htmlVideoStore.element.currentTime = data.timeSeconds
+		$htmlVideoStore.element.play()
+		$openedNoteStore = data
+	}
+
 	const animeSettings = {
 		duration: 150,
 	}
@@ -48,6 +64,8 @@
 
 <div class="note">
 	<div class="note-header" onclick={openClose}>
+		<button class="goto-vid-button" onclick={gotoTimeStamp}> ⏸ </button>
+		<button class="goto-vid-button" onclick={playFromTimeStamp}> ▶ </button>
 		<span class="time-stamp">
 			{#if data.timeStamp}
 				{data.timeStamp}
@@ -81,7 +99,9 @@
 		display: flex;
 		align-items: center;
 
-		padding: 0 0.5rem;
+		column-gap: 0.5rem;
+
+		padding: 0 0.25rem;
 		height: 40px;
 
 		cursor: pointer;
@@ -103,6 +123,18 @@
 
 		&:after {
 			content: '"';
+		}
+	}
+
+	.goto-vid-button {
+		font-size: 1.1rem;
+
+		background: #222;
+		color: #eee;
+
+		&:hover {
+			background: #444;
+			text-shadow: 0 0 2px #eee;
 		}
 	}
 </style>

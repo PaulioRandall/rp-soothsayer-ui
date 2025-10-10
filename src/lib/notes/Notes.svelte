@@ -13,10 +13,8 @@
 
 <style>
 	.notes {
-		flex: 0 0 400px;
+		height: 100%;
 		min-height: 100%;
-
-		overflow-x: hidden;
-		overflow-y: scroll;
+		overflow-y: auto;
 	}
 </style>

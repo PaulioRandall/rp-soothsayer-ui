@@ -32,11 +32,13 @@
 		const ISO_DATETIME_TIME_START_INDEX = 11
 		const ISO_DATETIME_TIME_END_INDEX = 19
 
+		const timeSeconds = vid.element.currentTime
 		const time = new Date(0)
 		time.setSeconds(vid.element.currentTime)
 
 		const newNote = {
 			id: crypto.randomUUID(),
+			timeSeconds,
 			timeStamp: time
 				.toISOString()
 				.substring(ISO_DATETIME_TIME_START_INDEX, ISO_DATETIME_TIME_END_INDEX),
@@ -44,6 +46,13 @@
 
 		notesStore.update((notes) => {
 			notes.push(newNote)
+
+			notes.sort((a, b) => {
+				if (a.timeSeconds < b.timeSeconds) return -1
+				if (a.timeSeconds > b.timeSeconds) return 1
+				return 0
+			})
+
 			return notes
 		})
 
@@ -92,5 +101,14 @@
 
 	.add-note-button {
 		font-size: 2rem;
+	}
+
+	button {
+		background: transparent;
+		cursor: pointer;
+
+		&:hover {
+			background: lightgrey;
+		}
 	}
 </style>
