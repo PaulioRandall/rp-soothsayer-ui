@@ -51,17 +51,18 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		gap: 2rem;
 
-		height: 100px;
+		margin: auto;
 	}
 
 	.play-pause-button {
-		font-size: 3rem;
+		font-size: 5rem;
 		user-select: auto;
 	}
 
 	.speed-button {
-		font-size: 1.5rem;
+		font-size: 2.5rem;
 		user-select: auto;
 	}
 </style>

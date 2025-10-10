@@ -1,12 +1,14 @@
 <script>
 	import VideoPlayer from './videoPlayer/VideoPlayer.svelte'
-	import VideoSeekbar from './VideoSeekbar.svelte'
+	import FullVideoSeekbar from './FullVideoSeekbar.svelte'
+	// import SnippetSeekbar from './SnippetSeekbar.svelte'
 	import VideoControls from './VideoControls.svelte'
 </script>
 
 <div class="video">
 	<VideoPlayer />
-	<VideoSeekbar />
+	<FullVideoSeekbar />
+	<!-- <SnippetSeekbar /> -->
 	<VideoControls />
 </div>
 
@@ -24,9 +26,7 @@
 		}
 
 		& > :global(:not(:first-child)) {
-			flex: 0 0 100px;
-			min-height: 100px;
-			border-top: 1px solid black;
+			flex: 0 0 auto;
 		}
 	}
 </style>

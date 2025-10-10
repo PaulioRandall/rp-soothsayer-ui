@@ -1,21 +1,20 @@
 <script>
 	import { getContext, tick } from 'svelte'
+	import Seekbar from './Seekbar.svelte'
+	import SnippetRange from './SnippetRange.svelte'
 
 	const htmlVideoStore = getContext('html-video-store')
-	const videoElementStore = getContext('video-element-store')
 
 	let vid = $state(null)
 	let isPlaying = $state(false)
-	let slider = $state(null)
-	let sliderValue = $state(0)
-	let isUserSeeking = $state(false)
+
+	let currentTime = $state(0)
+	let seeking = $state()
+	let duration = $state(1)
 
 	function noVideo() {
 		vid = null
 		isPlaying = false
-		slider = null
-		sliderValue = 0
-		isUserSeeking = false
 	}
 
 	async function newVideo(newVid) {
@@ -23,15 +22,15 @@
 		vid = newVid
 
 		await tick()
-		onPlayPause(vid.element.paused)
 		vid.onPlayStart(onPlayStart)
+		onPlayPause(vid.element.paused)
 		vid.onPlayPause(onPlayPause)
 		vid.onTimeUpdate(onTimeUpdate)
 	}
 
 	function onPlayStart(time, totalTime) {
-		sliderValue = time
-		slider.max = totalTime
+		currentTime = time
+		duration = totalTime
 	}
 
 	function onPlayPause(paused) {
@@ -39,15 +38,7 @@
 	}
 
 	function onTimeUpdate(time) {
-		sliderValue = time
-	}
-
-	function userSeeking() {
-		isUserSeeking = true
-	}
-
-	function userChanging() {
-		isUserSeeking = false
+		currentTime = time
 	}
 
 	$effect(() => {
@@ -58,36 +49,33 @@
 	})
 
 	$effect(() => {
-		if (isUserSeeking) {
-			vid.element.currentTime = sliderValue
+		if (seeking) {
+			vid.element.currentTime = currentTime
 		}
 	})
 </script>
 
-<div class="video-seekbar">
+<div class="full-video-seekbar">
 	{#if vid}
-		<input
-			bind:this={slider}
-			bind:value={sliderValue}
-			onmousedown={userSeeking}
-			onchange={userChanging}
-			class="slider"
-			type="range"
+		<Seekbar min={0} max={duration} bind:value={currentTime} bind:seeking />
+		<!--
+		<SnippetRange 
 			min={0}
-			max={1} />
+			max={duration}
+			minRange={duration / 5}
+			maxRange={Infinity}
+		/>
+			-->
 	{/if}
 </div>
 
 <style>
-	.video-seekbar {
+	.full-video-seekbar {
 		display: flex;
 		justify-content: center;
 		align-items: center;
 
-		height: 100px;
-	}
-
-	.slider {
-		flex-grow: 1;
+		height: 50px;
+		width: 100%;
 	}
 </style>
