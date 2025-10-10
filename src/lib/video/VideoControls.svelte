@@ -1,5 +1,6 @@
 <script>
 	import { getContext, tick } from 'svelte'
+	import { fmtNotesAsCSV, fmtNotesAsHtmlList } from './formatNotes'
 
 	const htmlVideoStore = getContext('html-video-store')
 	const notesStore = getContext('notes-store')
@@ -7,6 +8,7 @@
 
 	let vid = $state(null)
 	let isPlaying = $state(false)
+	let showCopyMessage = $state(false)
 
 	function noVideo() {
 		vid = null
@@ -60,6 +62,25 @@
 		openedNoteStore.set(newNote)
 	}
 
+	function copyAsCsv() {
+		const data = fmtNotesAsCSV($notesStore)
+		navigator.clipboard.writeText(data)
+		displayCopyMessage()
+	}
+
+	function copyAsHtmlList() {
+		const data = fmtNotesAsHtmlList($notesStore)
+		navigator.clipboard.writeText(data)
+		displayCopyMessage()
+	}
+
+	function displayCopyMessage() {
+		showCopyMessage = true
+		setTimeout(() => {
+			showCopyMessage = false
+		}, 2000)
+	}
+
 	$effect(() => {
 		noVideo()
 		if ($htmlVideoStore) {
@@ -70,37 +91,71 @@
 
 <div class="video-controls">
 	{#if vid}
-		<button class="speed-button" onclick={slowDown}>⏪</button>
-		{#if isPlaying}
-			<button class="play-pause-button" onclick={pauseVid}>⏸</button>
-		{:else}
-			<button class="play-pause-button" onclick={playVid}>▶</button>
-		{/if}
-		<button class="speed-button" onclick={speedUp}>⏩</button>
-		<button class="add-note-button" onclick={addNote}> New Note ⮞ </button>
+		<div class="top-layer-controls">
+			<button class="speed-button" onclick={slowDown}>⏪</button>
+			{#if isPlaying}
+				<button class="play-pause-button" onclick={pauseVid}>⏸</button>
+			{:else}
+				<button class="play-pause-button" onclick={playVid}>▶</button>
+			{/if}
+			<button class="speed-button" onclick={speedUp}>⏩</button>
+			<button class="add-note-button" onclick={addNote}> New Note ⮞</button>
+		</div>
+		<div class="bottom-layer-controls">
+			<button class="copy-csv-button" onclick={copyAsCsv}
+				>Copy CSV (Spreadsheet)</button>
+			<button class="copy-as-list-button" onclick={copyAsHtmlList}
+				>Copy as HTML List</button>
+		</div>
 	{/if}
 </div>
+
+{#if showCopyMessage}
+	<p class="copied-message">Copied!</p>
+{/if}
 
 <style>
 	.video-controls {
 		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		width: 100%;
+		padding: 0.25rem;
+	}
+
+	.top-layer-controls {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.bottom-layer-controls {
+		display: flex;
 		justify-content: center;
 		align-items: center;
 		gap: 2rem;
-
-		margin: auto;
 	}
 
 	.play-pause-button {
-		font-size: 5rem;
+		font-size: 3rem;
 	}
 
 	.speed-button {
-		font-size: 2.5rem;
+		font-size: 1.5rem;
 	}
 
 	.add-note-button {
-		font-size: 2rem;
+		font-size: 1.5rem;
+	}
+
+	.copy-csv-button {
+		font-size: 1.25rem;
+	}
+
+	.copy-as-list-button {
+		font-size: 1.25rem;
 	}
 
 	button {
@@ -110,5 +165,21 @@
 		&:hover {
 			background: lightgrey;
 		}
+	}
+
+	.copied-message {
+		font-size: 5rem;
+		background: #222;
+		color: #eee;
+
+		position: fixed;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+
+		padding: 1rem;
+
+		border-radius: 50px;
+		border: 4px solid #eee;
 	}
 </style>
