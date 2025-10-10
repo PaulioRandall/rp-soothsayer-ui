@@ -1,6 +1,5 @@
 <script>
-	import VideoPlayer from './VideoPlayer.js'
-	import VideoElement from './VideoElement.svelte'
+	import HtmlVideo from './HtmlVideo.svelte'
 
 	// TODO: Refactor to use svelte reactivity + styling
 	// THEN: Design project folder structure inside ./testdata
@@ -10,15 +9,6 @@
 	let { videoPlayer = $bindable() } = $props()
 
 	let src = $state()
-	let videoElement = $state(null)
-
-	$effect(() => {
-		if (videoElement) {
-			videoPlayer = new VideoPlayer(videoElement)
-		} else {
-			videoPlayer = null
-		}
-	})
 
 	function updateVideoSelection() {
 		fetch('http://localhost:3333/list')
@@ -67,9 +57,7 @@
 			>Load</button>
 	</div>
 
-	{#if src}
-		<VideoElement {src} bind:element={videoElement} />
-	{/if}
+	<HtmlVideo {src} />
 </div>
 
 <style>

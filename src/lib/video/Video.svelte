@@ -2,14 +2,12 @@
 	import VideoPlayer from './videoPlayer/VideoPlayer.svelte'
 	import VideoSeekbar from './VideoSeekbar.svelte'
 	import VideoControls from './VideoControls.svelte'
-
-	let videoPlayer = $state()
 </script>
 
 <div class="video">
-	<VideoPlayer bind:videoPlayer />
-	<VideoSeekbar {videoPlayer} />
-	<VideoControls {videoPlayer} />
+	<VideoPlayer />
+	<VideoSeekbar />
+	<VideoControls />
 </div>
 
 <style>

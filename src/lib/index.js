@@ -1,1 +1,1 @@
-export { default as App } from './App.svelte'
+export { default as SoothsayerApp } from './SoothsayerApp.svelte'

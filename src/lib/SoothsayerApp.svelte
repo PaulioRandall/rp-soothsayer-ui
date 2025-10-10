@@ -1,7 +1,12 @@
 <script>
+	import { setContext } from 'svelte'
+	import { writable } from 'svelte/store'
+
 	import { Video } from './video'
 	import { Notes } from './notes'
 	import AdjustableSplitScreen from './AdjustableSplitScreen'
+
+	setContext('html-video-store', writable())
 </script>
 
 <main>

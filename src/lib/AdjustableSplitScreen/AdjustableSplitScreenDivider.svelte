@@ -65,12 +65,10 @@
 	} = $props()
 
 	let active = $state(false)
-	initPosition()
+	let pxMin = $state(0)
+	let pxMax = $state(clientWidth)
 
 	function initPosition() {
-		min = normaliseWidth(clientWidth, min)
-		max = normaliseWidth(clientWidth, max)
-
 		if (hasValidPercent(percent)) {
 			px = calcPxFromPercent(clientWidth, percent)
 		} else if (!hasValidPx(clientWidth, px)) {
@@ -81,7 +79,7 @@
 	}
 
 	function updatePosition(newPx) {
-		px = keepInBounds(clientWidth, min, max, newPx)
+		px = keepInBounds(clientWidth, pxMin, pxMax, newPx)
 		percent = calcPercentFromPx(clientWidth, px)
 	}
 
@@ -99,6 +97,13 @@
 	function mouseup(event) {
 		active = false
 	}
+
+	$effect(() => {
+		pxMin = normaliseWidth(clientWidth, min)
+		pxMax = normaliseWidth(clientWidth, max)
+	})
+
+	initPosition()
 </script>
 
 <div
