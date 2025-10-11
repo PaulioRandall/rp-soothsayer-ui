@@ -1,6 +1,6 @@
 <script>
 	import { getContext, tick } from 'svelte'
-	import { fmtNotesAsCSV, fmtNotesAsHtmlList } from './formatNotes'
+	import { fmtNotesAsCSV, fmtNotesAsHtmlTable } from './formatNotes'
 
 	const htmlVideoStore = getContext('html-video-store')
 	const notesStore = getContext('notes-store')
@@ -48,7 +48,6 @@
 
 		notesStore.update((notes) => {
 			notes.push(newNote)
-
 			notes.sort((a, b) => {
 				if (a.timeSeconds < b.timeSeconds) return -1
 				if (a.timeSeconds > b.timeSeconds) return 1
@@ -69,8 +68,11 @@
 	}
 
 	function copyAsHtmlList() {
-		const data = fmtNotesAsHtmlList($notesStore)
-		navigator.clipboard.writeText(data)
+		const data = fmtNotesAsHtmlTable($notesStore)
+		const cbi = new ClipboardItem({
+			'text/html': data,
+		})
+		navigator.clipboard.write([cbi])
 		displayCopyMessage()
 	}
 
@@ -103,9 +105,9 @@
 		</div>
 		<div class="bottom-layer-controls">
 			<button class="copy-csv-button" onclick={copyAsCsv}
-				>Copy CSV (Spreadsheet)</button>
+				>Copy CSV (for spreadsheets)</button>
 			<button class="copy-as-list-button" onclick={copyAsHtmlList}
-				>Copy as HTML List</button>
+				>Copy as HTML Table (for Miro)</button>
 		</div>
 	{/if}
 </div>

@@ -1,6 +1,4 @@
 <script context="module">
-	import { writable } from 'svelte/store'
-
 	function autoPopulate(data) {
 		if (!data.id) data.id = crypto.randomUUID()
 		if (!data.timeSeconds) data.timeSeconds = 0
@@ -16,6 +14,7 @@
 	import EditableText from './EditableText.svelte'
 
 	const htmlVideoStore = getContext('html-video-store')
+	const notesStore = getContext('notes-store')
 	const openedNoteStore = getContext('opened-note-store')
 
 	let { data = $bindable() } = $props()
@@ -51,6 +50,18 @@
 		$openedNoteStore = data
 	}
 
+	function deleteNote() {
+		event.stopPropagation()
+		const i = $notesStore.indexOf(data)
+
+		if (i > -1) {
+			notesStore.update((notes) => {
+				notes.splice(i, 1)
+				return notes
+			})
+		}
+	}
+
 	const animeSettings = {
 		duration: 150,
 	}
@@ -70,6 +81,8 @@
 				{data.id}
 			{/if}
 		</span>
+		<span style:flex-grow="1">&nbsp;</span>
+		<button class="delete-note-button" onclick={deleteNote}>🗑</button>
 	</div>
 
 	{#if isOpen}
@@ -121,7 +134,8 @@
 		}
 	}
 
-	.goto-vid-button {
+	.goto-vid-button,
+	.delete-note-button {
 		font-size: 1.1rem;
 
 		background: #222;
@@ -131,5 +145,10 @@
 			background: #444;
 			text-shadow: 0 0 2px #eee;
 		}
+
+		min-width: 1.5rem;
+		border-radius: 5px;
+
+		cursor: pointer;
 	}
 </style>

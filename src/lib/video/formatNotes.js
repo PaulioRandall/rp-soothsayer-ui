@@ -29,14 +29,14 @@ function orEmpty(v) {
 	return v ? v : ''
 }
 
-export function fmtNotesAsHtmlList(notes) {
-	let htmlItems = ''
+export function fmtNotesAsHtmlTable(notes) {
+	let cells = []
 
 	for (const n of notes) {
-		htmlItems += `<li>${formatNote(n)}</li>`
+		cells.push(`<td>${formatNote(n)}</td>`)
 	}
 
-	return `<ul>${htmlItems.trim()}</ul>`
+	return `<table><tbody><tr>${cells}</tr></tbody></table>`
 }
 
 function formatNote(note) {
@@ -44,7 +44,7 @@ function formatNote(note) {
 
 	const ts = note.timeStamp?.trim()
 	if (ts) {
-		result += `<b>${ts}</b>`
+		result += `<b>[${ts}]</b>`
 	}
 
 	const q = note.quote?.trim()
